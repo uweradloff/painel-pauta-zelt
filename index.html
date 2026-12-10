@@ -2112,7 +2112,7 @@ function renderCaptacao(){
     <div class="fu"><h4><i data-lucide="clock"></i>Parados há 7+ dias<span class="c">${parados.length}</span></h4><p class="d">Já captaram, mas a última captação foi há uma semana ou mais.</p>
       ${parados.length?`<ul>${parados.map(a=>li(a.nome,'última '+br(a.ult)+' · '+a.dias+'d')).join('')}</ul>`:'<div class="none">Ninguém parado.</div>'}</div>
     <div class="fu"><h4><i data-lucide="eye-off"></i>Captado, não publicado<span class="c">${naoPub.length}</span></h4><p class="d">Já está no Kenlo mas ainda não aparece nos portais. Captação só gera lead depois de publicada.</p>
-      ${naoPub.length?`<ul>${naoPub.map(it=>li(`<b>${it.ref}</b> · ${it.captadores.join(', ')}`,'desde '+br(it.data))).join('')}</ul>`:'<div class="none">Tudo que foi captado já está no ar.</div>'}</div>
+      ${naoPub.length?`<ul>${naoPub.map(it=>{const nm=it.captadores.filter(n=>!isDC(n));return li(`<b>${it.ref}</b>${nm.length?' · '+nm.join(', '):''}`,'desde '+br(it.data));}).join('')}</ul>`:'<div class="none">Tudo que foi captado já está no ar.</div>'}</div>
   </div>`;
   // timeline
   const byDay={},byQ={};C.itens.forEach(it=>{byDay[it.data]=(byDay[it.data]||0)+1;if(it.qualif)byQ[it.data]=(byQ[it.data]||0)+1;});
